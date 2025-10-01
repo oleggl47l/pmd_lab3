@@ -130,8 +130,7 @@ public class MainActivity extends AppCompatActivity implements android.view.View
                 }
             }
 
-            if (style.getTextSize() > 0) tSize.setText(Integer.toString((int) style.getTextSize()));
-            else tSize.setText("20");
+            tSize.setText(Integer.toString((int) style.getTextSize()));
         } finally {
             isUpdatingUI = false;
         }
@@ -145,13 +144,15 @@ public class MainActivity extends AppCompatActivity implements android.view.View
         } else if (but == R.id.button_i) {
             textEditor.applyStyleToSelection(Typeface.ITALIC, buttonI.isChecked());
         } else if (but == R.id.button_plus) {
-            float newSize = textEditor.getCurrentStyle().getTextSize() + 2;
+            float currentSize = textEditor.getCurrentStyle().getTextSize();
+            float newSize = currentSize + 2;
             if (newSize <= 72) {
                 textEditor.applySizeToSelection(newSize);
                 updateUIFromStyle();
             }
         } else if (but == R.id.button_minus) {
-            float newSize = textEditor.getCurrentStyle().getTextSize() - 2;
+            float currentSize = textEditor.getCurrentStyle().getTextSize();
+            float newSize = currentSize - 2;
             if (newSize >= 8) {
                 textEditor.applySizeToSelection(newSize);
                 updateUIFromStyle();

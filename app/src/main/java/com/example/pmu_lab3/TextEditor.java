@@ -99,6 +99,8 @@ public class TextEditor {
                     if (spanEnd > end) text.setSpan(new AbsoluteSizeSpan(span.getSize(), true), end, spanEnd, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
                 }
                 text.setSpan(new AbsoluteSizeSpan((int) size, true), start, end, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+                currentStyle.setTextSize(size);
             }
         } finally {
             isApplyingChanges = false;

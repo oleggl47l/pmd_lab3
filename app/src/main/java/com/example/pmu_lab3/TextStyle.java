@@ -11,14 +11,6 @@ public class TextStyle {
 
     public TextStyle() {}
 
-    public TextStyle(TextStyle other) {
-        this.style = other.style;
-        this.fontFamily = other.fontFamily;
-        this.textSize = other.textSize;
-        this.isBold = other.isBold;
-        this.isItalic = other.isItalic;
-    }
-
     public int getStyle() {
         return style;
     }
@@ -49,26 +41,10 @@ public class TextStyle {
         return isBold;
     }
 
-    public void setBold(boolean bold) {
-        this.isBold = bold;
-        updateStyle();
-    }
-
     public boolean isItalic() {
         return isItalic;
     }
 
-    public void setItalic(boolean italic) {
-        this.isItalic = italic;
-        updateStyle();
-    }
-
-    private void updateStyle() {
-        int newStyle = Typeface.NORMAL;
-        if (isBold) newStyle |= Typeface.BOLD;
-        if (isItalic) newStyle |= Typeface.ITALIC;
-        this.style = newStyle;
-    }
 
     public void reset() {
         this.style = Typeface.NORMAL;

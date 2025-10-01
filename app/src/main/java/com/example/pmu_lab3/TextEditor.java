@@ -118,22 +118,20 @@ public class TextEditor {
             return;
         }
 
-        int cursorPos = start;
-
-        StyleSpan[] styleSpans = text.getSpans(cursorPos, cursorPos, StyleSpan.class);
-        TypefaceSpan[] fontSpans = text.getSpans(cursorPos, cursorPos, TypefaceSpan.class);
-        AbsoluteSizeSpan[] sizeSpans = text.getSpans(cursorPos, cursorPos, AbsoluteSizeSpan.class);
+        StyleSpan[] styleSpans = text.getSpans(start, start, StyleSpan.class);
+        TypefaceSpan[] fontSpans = text.getSpans(start, start, TypefaceSpan.class);
+        AbsoluteSizeSpan[] sizeSpans = text.getSpans(start, start, AbsoluteSizeSpan.class);
 
         int styleFlags = Typeface.NORMAL;
         for (StyleSpan span : styleSpans) {
-            if (text.getSpanStart(span) <= cursorPos && text.getSpanEnd(span) >= cursorPos) {
+            if (text.getSpanStart(span) <= start && text.getSpanEnd(span) >= start) {
                 styleFlags |= span.getStyle();
             }
         }
 
         String font = "sans-serif";
         for (TypefaceSpan span : fontSpans) {
-            if (text.getSpanStart(span) <= cursorPos && text.getSpanEnd(span) >= cursorPos) {
+            if (text.getSpanStart(span) <= start && text.getSpanEnd(span) >= start) {
                 font = span.getFamily();
                 break;
             }
@@ -141,7 +139,7 @@ public class TextEditor {
 
         float size = 20f;
         for (AbsoluteSizeSpan span : sizeSpans) {
-            if (text.getSpanStart(span) <= cursorPos && text.getSpanEnd(span) >= cursorPos) {
+            if (text.getSpanStart(span) <= start && text.getSpanEnd(span) >= start) {
                 size = span.getSize();
                 break;
             }

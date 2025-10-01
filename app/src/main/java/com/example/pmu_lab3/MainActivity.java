@@ -6,7 +6,6 @@ import android.annotation.SuppressLint;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.Spannable;
-import android.text.SpannableStringBuilder;
 import android.text.TextWatcher;
 import android.text.Editable;
 import android.text.style.AbsoluteSizeSpan;
@@ -25,6 +24,7 @@ public class MainActivity extends AppCompatActivity implements android.view.View
     private RadioGroup fontGroup;
     private ToggleButton buttonB;
     private ToggleButton buttonI;
+    private boolean isUpdatingUI = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,8 +46,9 @@ public class MainActivity extends AppCompatActivity implements android.view.View
         buttonPlus.setOnClickListener(this);
         buttonMinus.setOnClickListener(this);
 
-        // Изменение шрифта через RadioGroup
         fontGroup.setOnCheckedChangeListener((group, checkedId) -> {
+            if (isUpdatingUI) return;
+
             String fontFamily;
             if (checkedId == R.id.button_sans) {
                 fontFamily = "sans-serif";
@@ -62,7 +63,6 @@ public class MainActivity extends AppCompatActivity implements android.view.View
             updateUIFromStyle();
         });
 
-        // Применяем текущий стиль к вновь введенному тексту
         mEdit.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
@@ -78,21 +78,6 @@ public class MainActivity extends AppCompatActivity implements android.view.View
             }
         });
 
-        mEdit.setCustomSelectionActionModeCallback(new android.view.ActionMode.Callback() {
-            @Override
-            public boolean onCreateActionMode(android.view.ActionMode mode, android.view.Menu menu) { return true; }
-
-            @Override
-            public boolean onPrepareActionMode(android.view.ActionMode mode, android.view.Menu menu) { return false; }
-
-            @Override
-            public boolean onActionItemClicked(android.view.ActionMode mode, android.view.MenuItem item) { return false; }
-
-            @Override
-            public void onDestroyActionMode(android.view.ActionMode mode) { }
-        });
-
-        // Отслеживаем изменения выделения
         mEdit.setOnSelectionChangedListener((selStart, selEnd) -> {
             textEditor.updateCurrentStyleFromCursor();
             updateUIFromStyle();
@@ -101,12 +86,10 @@ public class MainActivity extends AppCompatActivity implements android.view.View
         updateUIFromStyle();
     }
 
-    // Применяем текущие настройки к вновь введенному тексту
     private void applyCurrentStyleToNewText(int start, int end) {
         TextStyle style = textEditor.getCurrentStyle();
         Editable text = mEdit.getText();
 
-        // стиль
         if (style.isBold() || style.isItalic()) {
             int textStyle = Typeface.NORMAL;
             if (style.isBold()) textStyle |= Typeface.BOLD;
@@ -114,33 +97,44 @@ public class MainActivity extends AppCompatActivity implements android.view.View
             text.setSpan(new StyleSpan(textStyle), start, end, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
 
-        // шрифт
         if (style.getFontFamily() != null) {
             text.setSpan(new TypefaceSpan(style.getFontFamily()), start, end, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
 
-        // размер
         text.setSpan(new AbsoluteSizeSpan((int) style.getTextSize(), true), start, end, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
     }
 
-
     @SuppressLint("SetTextI18n")
     private void updateUIFromStyle() {
-        TextStyle style = textEditor.getCurrentStyle();
+        isUpdatingUI = true;
 
-        buttonB.setChecked(style.isBold());
-        buttonI.setChecked(style.isItalic());
+        try {
+            TextStyle style = textEditor.getCurrentStyle();
 
-        if (style.getFontFamily() != null) {
-            if ("sans-serif".equals(style.getFontFamily())) fontGroup.check(R.id.button_sans);
-            else if ("serif".equals(style.getFontFamily())) fontGroup.check(R.id.button_serif);
-            else if ("monospace".equals(style.getFontFamily())) fontGroup.check(R.id.button_mono);
-        } else {
-            fontGroup.clearCheck(); // неоднородный шрифт
+            buttonB.setChecked(style.isBold());
+            buttonI.setChecked(style.isItalic());
+
+            if (style.getFontFamily() != null) {
+                if ("sans-serif".equals(style.getFontFamily())) {
+                    if (fontGroup.getCheckedRadioButtonId() != R.id.button_sans) {
+                        fontGroup.check(R.id.button_sans);
+                    }
+                } else if ("serif".equals(style.getFontFamily())) {
+                    if (fontGroup.getCheckedRadioButtonId() != R.id.button_serif) {
+                        fontGroup.check(R.id.button_serif);
+                    }
+                } else if ("monospace".equals(style.getFontFamily())) {
+                    if (fontGroup.getCheckedRadioButtonId() != R.id.button_mono) {
+                        fontGroup.check(R.id.button_mono);
+                    }
+                }
+            }
+
+            if (style.getTextSize() > 0) tSize.setText(Integer.toString((int) style.getTextSize()));
+            else tSize.setText("20");
+        } finally {
+            isUpdatingUI = false;
         }
-
-        if (style.getTextSize() > 0) tSize.setText(Integer.toString((int) style.getTextSize()));
-        else tSize.setText("");
     }
 
     @Override

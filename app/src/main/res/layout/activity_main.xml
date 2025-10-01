@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/text_editor"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="16dp" />
+
+    <com.example.pmu_lab3.ObservableEditText
+        android:id="@+id/edit_text"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:layout_marginBottom="16dp"
+        android:gravity="top"
+        android:hint="@string/enter_text"
+        android:text="@string/text_example"
+        android:textSize="20sp"
+        android:background="@android:drawable/editbox_background" />
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
+
+        <ToggleButton
+            android:id="@+id/button_b"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textOn="@string/bold"
+            android:textOff="@string/bold"
+            android:layout_marginEnd="8dp" />
+
+        <ToggleButton
+            android:id="@+id/button_i"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textOn="@string/italic"
+            android:textOff="@string/italic"
+            android:layout_marginEnd="8dp" />
+
+    </LinearLayout>
+
+    <!-- Панель типа шрифта - ИСПРАВЛЕНО: RadioButton внутри RadioGroup -->
+    <RadioGroup
+        android:id="@+id/font_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
+
+        <RadioButton
+            android:id="@+id/button_sans"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/sans"
+            android:checked="true" />
+
+        <RadioButton
+            android:id="@+id/button_serif"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/serif" />
+
+        <RadioButton
+            android:id="@+id/button_mono"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/mono" />
+
+    </RadioGroup>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="16dp">
+
+        <Button
+            android:id="@+id/button_minus"
+            android:layout_width="58dp"
+            android:layout_height="48dp"
+            android:text="@string/minus"
+            android:textSize="20sp"
+            android:layout_marginEnd="16dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/size"
+            android:textSize="16sp"
+            android:layout_marginEnd="8dp" />
+
+        <TextView
+            android:id="@+id/size"
+            android:layout_width="40dp"
+            android:layout_height="wrap_content"
+            android:text="20"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:background="@android:drawable/editbox_background"
+            android:layout_marginEnd="16dp" />
+
+        <Button
+            android:id="@+id/button_plus"
+            android:layout_width="58dp"
+            android:layout_height="48dp"
+            android:text="@string/plus"
+            android:textSize="20sp" />
+
+    </LinearLayout>
+
+</LinearLayout>

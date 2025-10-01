@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Text Editor</string>
+    <string name="enter_text_hint">Введите текст здесь...</string>
+    <string name="text_editor_title">Текстовый редактор</string>
+    <string name="size_label">Размер:</string>
+    <string name="size">Размер:</string>
+    <string name="minus">-</string>
+    <string name="plus">+</string>
+    <string name="italic">Italic</string>
+    <string name="bold">Bold</string>
+    <string name="text_editor">Текстовый редактор</string>
+    <string name="enter_text">Введите текст здесь...</string>
+    <string name="text_example">Пример текста</string>
+    <string name="sans">Sans</string>
+    <string name="serif">Serif</string>
+    <string name="mono">Mono</string>
+</resources>

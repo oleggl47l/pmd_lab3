@@ -52,7 +52,6 @@
 
     </LinearLayout>
 
-    <!-- Панель типа шрифта - ИСПРАВЛЕНО: RadioButton внутри RadioGroup -->
     <RadioGroup
         android:id="@+id/font_group"
         android:layout_width="match_parent"
